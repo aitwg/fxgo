@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#222222">
+  <meta name="description" content="極簡暗色系網頁版匯率計算機，支援即時匯率、四則運算、自訂匯率與多國幣別切換">
+  <title>MoneySwap — 匯率計算機</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-stage">
+    <section class="calculator-shell" aria-label="匯率計算機">
+      <!-- Top Currency Display Panel -->
+      <div class="display-panel">
+        <!-- Row 0 (Top Currency) -->
+        <div class="currency-row is-active" data-row="0" id="row-0">
+          <button
+            type="button"
+            class="currency-selector"
+            data-select-row="0"
+            aria-label="選擇上方貨幣"
+            title="點擊切換貨幣"
+          >
+            <span class="flag-container" id="flag-0"></span>
+            <span class="currency-code" id="code-0">EUR</span>
+          </button>
+          <button
+            type="button"
+            class="amount-area"
+            data-activate-row="0"
+            aria-label="上方貨幣金額"
+          >
+            <span class="expression-hint" id="hint-0" aria-live="polite"></span>
+            <span class="amount-value" id="amount-0" aria-live="polite">122</span>
+          </button>
+        </div>
+
+        <!-- Row 1 (Bottom Currency) -->
+        <div class="currency-row" data-row="1" id="row-1">
+          <button
+            type="button"
+            class="currency-selector"
+            data-select-row="1"
+            aria-label="選擇下方貨幣"
+            title="點擊切換貨幣"
+          >
+            <span class="flag-container" id="flag-1"></span>
+            <span class="currency-code" id="code-1">TWD</span>
+          </button>
+          <button
+            type="button"
+            class="amount-area"
+            data-activate-row="1"
+            aria-label="下方貨幣金額"
+          >
+            <span class="expression-hint" id="hint-1" aria-live="polite"></span>
+            <span class="amount-value" id="amount-1" aria-live="polite">4,311</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Calculator Keypad (4 x 5) -->
+      <div class="keypad" role="group" aria-label="計算機按鍵">
+        <!-- Row 1 -->
+        <button type="button" class="key key--func" data-action="clear" data-key="Escape" aria-label="清除">C</button>
+        <button type="button" class="key key--func" data-action="backspace" data-key="Backspace" aria-label="退格">
+          <svg class="key-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M5 12L11 6M5 12L11 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="key key--func" data-action="swap" data-key="s" aria-label="交換上下貨幣" title="交換貨幣 (S)">
+          <svg class="key-icon swap-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 18V6M8 6L4.5 9.5M8 6L11.5 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 6V18M16 18L12.5 14.5M16 18L19.5 14.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="key key--op" data-operator="/" data-key="/" aria-label="除以">÷</button>
+
+        <!-- Row 2 -->
+        <button type="button" class="key key--num" data-digit="7" data-key="7">7</button>
+        <button type="button" class="key key--num" data-digit="8" data-key="8">8</button>
+        <button type="button" class="key key--num" data-digit="9" data-key="9">9</button>
+        <button type="button" class="key key--op" data-operator="*" data-key="*" aria-label="乘以">×</button>
+
+        <!-- Row 3 -->
+        <button type="button" class="key key--num" data-digit="4" data-key="4">4</button>
+        <button type="button" class="key key--num" data-digit="5" data-key="5">5</button>
+        <button type="button" class="key key--num" data-digit="6" data-key="6">6</button>
+        <button type="button" class="key key--op" data-operator="-" data-key="-" aria-label="減去">−</button>
+
+        <!-- Row 4 -->
+        <button type="button" class="key key--num" data-digit="1" data-key="1">1</button>
+        <button type="button" class="key key--num" data-digit="2" data-key="2">2</button>
+        <button type="button" class="key key--num" data-digit="3" data-key="3">3</button>
+        <button type="button" class="key key--op" data-operator="+" data-key="+" aria-label="加上">+</button>
+
+        <!-- Row 5 -->
+        <button type="button" class="key key--num" data-action="percent" data-key="%" aria-label="百分比">%</button>
+        <button type="button" class="key key--num" data-digit="0" data-key="0">0</button>
+        <button type="button" class="key key--num" data-action="decimal" data-key="." aria-label="小數點">.</button>
+        <button type="button" class="key key--op" data-action="equals" data-key="Enter" aria-label="等於">=</button>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <footer class="bottom-bar">
+        <button type="button" class="bar-icon-btn" id="btn-share" aria-label="複製或分享換算結果" title="複製 / 分享結果">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 5L20 10.5L14 16V12.5C9.5 12.5 6.4 14 4.5 17.5C5.2 12.6 8.2 8.5 14 8.5V5Z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <button type="button" class="rate-status-btn" id="btn-rate-status" title="查看匯率詳情與自訂匯率">
+          <span class="rate-custom-dot" id="rate-custom-dot" hidden aria-label="自訂匯率"></span>
+          <span id="rate-display">1 EUR = 35.33 TWD</span>
+        </button>
+
+        <button type="button" class="bar-icon-btn" id="btn-info" aria-label="匯率設定與資訊" title="設定與資訊">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            <line x1="12" y1="10.5" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="7.5" r="1.15" fill="currentColor"/>
+          </svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- Desktop subtle hint -->
+    <p class="desktop-hint">支援鍵盤輸入數字、四則運算、Enter 計算、S 交換幣別</p>
+  </main>
+
+  <!-- Currency Picker Dialog -->
+  <dialog class="modal-dialog" id="currency-dialog" aria-labelledby="currency-dialog-title">
+    <div class="modal-sheet">
+      <header class="modal-header">
+        <h2 id="currency-dialog-title">選擇貨幣</h2>
+        <button type="button" class="modal-close-btn" data-close-dialog aria-label="關閉">✕</button>
+      </header>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="currency-search"
+          class="search-input"
+          placeholder="搜尋幣別代碼、中文或英文名稱..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+      <div class="currency-list" id="currency-list" role="listbox" aria-label="貨幣清單"></div>
+    </div>
+  </dialog>
+
+  <!-- Info & Settings Dialog -->
+  <dialog class="modal-dialog" id="info-dialog" aria-labelledby="info-dialog-title">
+    <div class="modal-sheet modal-sheet--compact">
+      <header class="modal-header">
+        <h2 id="info-dialog-title">匯率與設定</h2>
+        <button type="button" class="modal-close-btn" data-close-dialog aria-label="關閉">✕</button>
+      </header>
+
+      <div class="info-body">
+        <!-- Live rate info -->
+        <section class="info-card">
+          <div class="info-row">
+            <span class="info-label">目前匯率</span>
+            <strong class="info-val" id="info-current-rate">1 EUR = 35.33 TWD</strong>
+          </div>
+          <div class="info-row">
+            <span class="info-label">資料來源</span>
+            <span class="info-val" id="info-source">離線預設匯率</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">最後更新</span>
+            <span class="info-val" id="info-updated">尚未同步</span>
+          </div>
+          <button type="button" class="primary-btn" id="btn-refresh-rates">
+            <span class="btn-spinner" id="refresh-spinner" hidden></span>
+            <span id="refresh-btn-text">立即更新即時匯率</span>
+          </button>
+        </section>
+
+        <!-- Custom rate override -->
+        <section class="info-card">
+          <div class="info-card-title">自訂匯率（旅途換匯 / 銀行牌告）</div>
+          <form id="custom-rate-form" class="custom-rate-form">
+            <label class="custom-rate-prefix" for="custom-rate-input" id="custom-rate-label">1 EUR =</label>
+            <input
+              type="number"
+              id="custom-rate-input"
+              class="custom-rate-input"
+              step="any"
+              min="0.000001"
+              inputmode="decimal"
+              placeholder="輸入匯率"
+            >
+            <span class="custom-rate-suffix" id="custom-rate-target">TWD</span>
+          </form>
+          <div class="custom-rate-actions">
+            <button type="button" class="secondary-btn" id="btn-reset-custom-rate">恢復即時匯率</button>
+            <button type="submit" form="custom-rate-form" class="accent-btn">套用自訂匯率</button>
+          </div>
+        </section>
+
+        <!-- Precision mode -->
+        <section class="info-card">
+          <div class="info-card-title">換算小數位數</div>
+          <div class="segmented-control" id="precision-control" role="radiogroup" aria-label="換算小數位數">
+            <button type="button" class="seg-btn" data-precision="auto">自動</button>
+            <button type="button" class="seg-btn" data-precision="0">整數</button>
+            <button type="button" class="seg-btn" data-precision="2">2 位</button>
+            <button type="button" class="seg-btn" data-precision="4">4 位</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

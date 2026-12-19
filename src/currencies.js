@@ -1,0 +1,86 @@
+export const CURRENCIES = [
+  { code: 'EUR', name: '歐元', englishName: 'Euro', symbol: '€', defaultDecimals: 2, popular: true },
+  { code: 'TWD', name: '新台幣', englishName: 'New Taiwan Dollar', symbol: 'NT$', defaultDecimals: 0, popular: true },
+  { code: 'USD', name: '美元', englishName: 'US Dollar', symbol: '$', defaultDecimals: 2, popular: true },
+  { code: 'JPY', name: '日圓', englishName: 'Japanese Yen', symbol: '¥', defaultDecimals: 0, popular: true },
+  { code: 'KRW', name: '韓元', englishName: 'South Korean Won', symbol: '₩', defaultDecimals: 0, popular: true },
+  { code: 'GBP', name: '英鎊', englishName: 'British Pound', symbol: '£', defaultDecimals: 2, popular: true },
+  { code: 'CNY', name: '人民幣', englishName: 'Chinese Yuan', symbol: '¥', defaultDecimals: 2, popular: true },
+  { code: 'HKD', name: '港幣', englishName: 'Hong Kong Dollar', symbol: 'HK$', defaultDecimals: 2, popular: true },
+  { code: 'SGD', name: '新加坡幣', englishName: 'Singapore Dollar', symbol: 'S$', defaultDecimals: 2, popular: true },
+  { code: 'AUD', name: '澳幣', englishName: 'Australian Dollar', symbol: 'A$', defaultDecimals: 2, popular: true },
+  { code: 'CAD', name: '加幣', englishName: 'Canadian Dollar', symbol: 'C$', defaultDecimals: 2, popular: false },
+  { code: 'CHF', name: '瑞士法郎', englishName: 'Swiss Franc', symbol: 'CHF', defaultDecimals: 2, popular: false },
+  { code: 'THB', name: '泰銖', englishName: 'Thai Baht', symbol: '฿', defaultDecimals: 2, popular: false },
+  { code: 'VND', name: '越南盾', englishName: 'Vietnamese Dong', symbol: '₫', defaultDecimals: 0, popular: false },
+  { code: 'MYR', name: '馬來西亞令吉', englishName: 'Malaysian Ringgit', symbol: 'RM', defaultDecimals: 2, popular: false },
+  { code: 'PHP', name: '菲律賓披索', englishName: 'Philippine Peso', symbol: '₱', defaultDecimals: 2, popular: false },
+  { code: 'IDR', name: '印尼盾', englishName: 'Indonesian Rupiah', symbol: 'Rp', defaultDecimals: 0, popular: false },
+  { code: 'NZD', name: '紐西蘭幣', englishName: 'New Zealand Dollar', symbol: 'NZ$', defaultDecimals: 2, popular: false },
+  { code: 'INR', name: '印度盧比', englishName: 'Indian Rupee', symbol: '₹', defaultDecimals: 2, popular: false },
+  { code: 'MOP', name: '澳門幣', englishName: 'Macanese Pataca', symbol: 'MOP$', defaultDecimals: 2, popular: false },
+  { code: 'SEK', name: '瑞典克朗', englishName: 'Swedish Krona', symbol: 'kr', defaultDecimals: 2, popular: false },
+  { code: 'NOK', name: '挪威克朗', englishName: 'Norwegian Krone', symbol: 'kr', defaultDecimals: 2, popular: false },
+  { code: 'DKK', name: '丹麥克朗', englishName: 'Danish Krone', symbol: 'kr', defaultDecimals: 2, popular: false },
+  { code: 'PLN', name: '波蘭茲羅提', englishName: 'Polish Zloty', symbol: 'zł', defaultDecimals: 2, popular: false },
+  { code: 'CZK', name: '捷克克朗', englishName: 'Czech Koruna', symbol: 'Kč', defaultDecimals: 2, popular: false },
+  { code: 'HUF', name: '匈牙利福林', englishName: 'Hungarian Forint', symbol: 'Ft', defaultDecimals: 0, popular: false },
+  { code: 'MXN', name: '墨西哥披索', englishName: 'Mexican Peso', symbol: 'MX$', defaultDecimals: 2, popular: false },
+  { code: 'BRL', name: '巴西雷亞爾', englishName: 'Brazilian Real', symbol: 'R$', defaultDecimals: 2, popular: false },
+  { code: 'TRY', name: '土耳其里拉', englishName: 'Turkish Lira', symbol: '₺', defaultDecimals: 2, popular: false },
+  { code: 'AED', name: '阿聯酋迪拉姆', englishName: 'UAE Dirham', symbol: 'AED', defaultDecimals: 2, popular: false },
+  { code: 'SAR', name: '沙烏地里亞爾', englishName: 'Saudi Riyal', symbol: 'SAR', defaultDecimals: 2, popular: false },
+  { code: 'ZAR', name: '南非蘭特', englishName: 'South African Rand', symbol: 'R', defaultDecimals: 2, popular: false },
+];
+
+export const CURRENCY_MAP = Object.fromEntries(CURRENCIES.map((c) => [c.code, c]));
+
+/**
+ * Built-in offline fallback rates (base: USD = 1).
+ * Calibrated so EUR -> TWD = 35.335 (122 EUR = 4,311 TWD) for immediate offline usability.
+ */
+export const FALLBACK_RATES_USD = {
+  USD: 1,
+  EUR: 0.9197,
+  TWD: 32.495,
+  JPY: 153.8,
+  KRW: 1395.0,
+  GBP: 0.788,
+  CNY: 7.24,
+  HKD: 7.78,
+  SGD: 1.34,
+  AUD: 1.54,
+  CAD: 1.4,
+  CHF: 0.885,
+  THB: 34.6,
+  VND: 25400,
+  MYR: 4.46,
+  PHP: 58.7,
+  IDR: 15850,
+  NZD: 1.69,
+  INR: 84.4,
+  MOP: 8.01,
+  SEK: 10.9,
+  NOK: 11.05,
+  DKK: 6.86,
+  PLN: 4.06,
+  CZK: 23.4,
+  HUF: 381.0,
+  MXN: 20.3,
+  BRL: 5.8,
+  TRY: 34.4,
+  AED: 3.6725,
+  SAR: 3.75,
+  ZAR: 18.1,
+};
+
+export function getCurrency(code) {
+  return CURRENCY_MAP[code] || {
+    code,
+    name: code,
+    englishName: code,
+    symbol: code,
+    defaultDecimals: 2,
+    popular: false,
+  };
+}

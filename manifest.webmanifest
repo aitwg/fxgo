@@ -1,0 +1,16 @@
+{
+  "name": "MoneySwap 匯率計算機",
+  "short_name": "MoneySwap",
+  "description": "極簡即時匯率換算與計算機",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#222222",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

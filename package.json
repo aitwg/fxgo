@@ -1,0 +1,11 @@
+{
+  "name": "moneyswap",
+  "version": "1.0.0",
+  "description": "Minimalist web-based currency converter and calculator app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "test": "node --test"
+  }
+}
